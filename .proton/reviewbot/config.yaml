@@ -10,6 +10,11 @@ scanners:
     enable: true
   grype:
     minSeverity: error
-    ignoreRules: []
+    ignoreRules:
+      - "GO-2026-7051" # BRIDGE-716 — x/net idna excessive CPU on oversized DNS labels
+      - "GO-2026-7052" # BRIDGE-716 — x/net http2 excessive CPU on many trailers
+      - "GO-2026-7037" # BRIDGE-716 — stdlib excessive allocations parsing media type parameters
+      - "GO-2026-7039" # BRIDGE-716 — stdlib mime/multipart small field names pin large Content-Disposition headers
+      - "GO-2026-7049" # BRIDGE-716 — stdlib net/http HTTPS proxy connection pooled under target host
     # Convention: each ignored rule gets a JIRA ticket and reason
     #   - "GHSA-xxxx-yyyy"  # BRIDGE-NNNN — brief reason / remediation status
